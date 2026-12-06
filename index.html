@@ -9,15 +9,66 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:38px;width:auto;display:block;background:#fff;border-radius:6px;padding:3px}
+    @media(max-width:420px){.brand-name{display:none}}
+    .partners{background:#fff;padding:28px 0;border-bottom:1px solid #e5e7eb}
+    .partners-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 48px;text-align:center}
+    .partners figure{margin:0}
+    .partners img{height:96px;width:auto;max-width:100%}
+    .partners figcaption{font-size:.85rem;color:#4b5563;margin-top:6px}
+    .qr img{width:180px;max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:8px;background:#fff;padding:6px}
+    .cmt-ack{font-size:.85rem;opacity:.85;margin-top:12px}
+
+    /* ---- Animations ---- */
+    html{scroll-behavior:smooth}
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;background:#f5b301;z-index:9999;transition:width .1s linear}
+    .nav{transition:box-shadow .3s ease}
+    .nav.scrolled{box-shadow:0 4px 18px rgba(0,0,0,.18)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+    .hero-kicker,.hero h1,.hero-sub,.hero-host,.hero-actions,.facts{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+    .hero-kicker{animation-delay:.1s}.hero h1{animation-delay:.25s}.hero-sub{animation-delay:.4s}
+    .hero-host{animation-delay:.55s}.hero-actions{animation-delay:.7s}.facts{animation-delay:.9s}
+    .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+    .js .timeline li.reveal{transform:translateX(-32px)}
+    .js .reveal.in{opacity:1;transform:none}
+    .btn{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.2);filter:brightness(1.05)}
+    .topic-grid>div,.people>div,.partners figure{transition:transform .3s ease,box-shadow .3s ease}
+    .topic-grid>div:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+    .partners img{transition:transform .35s ease}
+    .partners figure:hover img{transform:scale(1.06)}
+    .timeline li{transition:background .3s ease}
+    tbody tr{transition:background .25s ease}
+    tbody tr:hover{background:rgba(245,179,1,.12)}
+
+    /* ---- Hero background photo ---- */
+    .hero{position:relative;overflow:hidden;isolation:isolate;background:#0b1b46}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+      background:linear-gradient(180deg,rgba(8,20,60,.78) 0%,rgba(8,20,60,.62) 55%,rgba(8,20,60,.82) 100%),url("images/college.jpg") center bottom/cover no-repeat;
+      animation:slowzoom 26s ease-in-out infinite alternate}
+    @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+    .hero h1,.hero-sub,.hero-host{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+    .facts{background:rgba(8,20,60,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.18)}
+    .f-label{color:#f5b301}.f-val{color:#fff}
+    @media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .hero-kicker,.hero h1,.hero-sub,.hero-host,.hero-actions,.facts{animation:none}
+      .js .reveal{opacity:1;transform:none;transition:none}
+      .btn:hover,.topic-grid>div:hover{transform:none}
+    }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
 <header class="nav" id="top">
   <div class="nav-in">
     <a href="#top" class="brand">
-      <!-- When you have the logos, add them here:
-           <img src="images/sngce-logo.png" alt="SNGCE" height="44">
-           <img src="images/iete-logo.png" alt="IETE" height="44"> -->
+      <img src="images/sngce-banner.jpg" alt="Sree Narayana Gurukulam College of Engineering">
       <span class="brand-name">NCICIS 2027</span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu">Menu</button>
@@ -52,6 +103,13 @@
         <div><span class="f-label">Where</span><span class="f-val">SNGCE, Kadayirippu, Kolenchery</span></div>
         <div><span class="f-label">Full paper deadline</span><span class="f-val">15 January 2027</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="partners" aria-label="Organisers">
+    <div class="wrap partners-in">
+      <figure><img src="images/iete-logo.png" alt="The Institution of Electronics and Telecommunication Engineers (IETE)"><figcaption>IETE, Kochi Centre</figcaption></figure>
+      <figure><img src="images/sngce-emblem.png" alt="Sree Narayana Gurukulam College of Engineering, Silver Jubilee emblem"><figcaption>Sree Narayana Gurukulam College of Engineering</figcaption></figure>
     </div>
   </section>
 
@@ -99,8 +157,11 @@
         <h2>Guidelines for authors</h2>
         <p>The manuscript must contain original work that has not been published elsewhere in any form, abridged or otherwise. Include a title page, an abstract of 150 words, and a list of keywords. Provide tables and diagrams separately.</p>
         <p>Give each author's full name, designation, organisation, and contact details on the first page. Submit the full paper in electronic form only.</p>
-        <p><a href="https://sites.google.com/view/ncicis2023" target="_blank" rel="noopener">Download the manuscript template</a></p>
-        <p><a class="btn btn-sky" href="mailto:nciciskochi@gmail.com?subject=NCICIS%202027%20paper%20submission">Email your manuscript</a></p>
+        <h3>Where to submit</h3>
+        <p>Papers are submitted only through the Microsoft CMT conference management system. The CMT submission link will be published here shortly.</p>
+        <h3>How to submit</h3>
+        <p>You need a CMT account before you can submit a paper.</p>
+        <p><a href="https://cmt3.research.microsoft.com/docs/help/general/account-creation.html" target="_blank" rel="noopener">How to create a CMT account</a><br><a href="https://cmt3.research.microsoft.com/docs/help/author/author-submission-form.html" target="_blank" rel="noopener">How to submit a paper in CMT</a></p>
       </div>
       <div>
         <h2>Publication</h2>
@@ -141,8 +202,9 @@
         </table>
       </div>
       <p>All fees include 18% GST.</p>
-      <p>The online registration form and payment details will be published here soon. Until then, write to the registration contacts below.</p>
-      <p><a href="mailto:nciciskochi@gmail.com?subject=NCICIS%202027%20registration" class="btn btn-gold">Email to register</a></p>
+      <p>Register to attend using the button below or scan the QR code. Paper submission is separate and is done through CMT (see For authors).</p>
+      <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScjgmL0uGsHtFVqaXw24PZoxO_-J6IFbcvst51_OLQg9RWC3g/viewform" target="_blank" rel="noopener" class="btn btn-gold">Register now</a></p>
+      <p class="qr"><img src="images/registration-qr.jpg" alt="QR code for NCICIS 2027 registration" width="180" height="180"></p>
     </div>
   </section>
 
@@ -240,9 +302,35 @@
   <div class="wrap">
     <p>NCICIS 2027 · Jointly organised by IETE Kochi Centre and the Department of ECE, Sree Narayana Gurukulam College of Engineering</p>
     <p class="foot-small">Kadayirippu P.O., Kolenchery, Ernakulam, Kerala 682311</p>
+    <p class="cmt-ack">The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p>
   </div>
 </footer>
 
+<script>
+(function(){
+  var sel=".sec .wrap > h2,.sec .wrap > p,.table-wrap,.qr,.two > div,.topic-grid > div,.timeline li,.people > div,.partners figure";
+  var els=document.querySelectorAll(sel);
+  var seen=new Map();
+  els.forEach(function(el){
+    var p=el.parentNode,i=seen.get(p)||0;seen.set(p,i+1);
+    el.style.setProperty("--d",(Math.min(i,6)*0.09)+"s");
+    el.classList.add("reveal");
+  });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add("in");});}
+  var bar=document.getElementById("progress"),nav=document.querySelector(".nav");
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    if(bar)bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+    if(nav)nav.classList.toggle("scrolled",h.scrollTop>10);
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
